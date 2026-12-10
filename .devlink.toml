@@ -1,0 +1,27 @@
+# DevLink 工作区配置；字段说明见设计文档 C.3
+[workspace]
+name = "Sessions-Manager"
+
+[sync]
+exclude = [".git/"]
+backup_keep = 5
+protect_open_files = true
+
+[materials]
+dirs = ["doc", "docs"]
+# 命中这些 glob 的素材读取前需要人工审批；不需要时可改为 sensitive = []
+sensitive = ["**/*.sql", "**/*dump*.csv", "**/*.sqlite", "**/*.db"]
+
+[ship]
+dev_branch = "herdr-app-mod-impl"
+
+# 取消下面整节的注释即启用 ship（git ship 发布流程）；所列取值都是默认值，可只写需要改的字段。
+# [ship]
+# dev_branch = "dev"                 # 本地开发分支；ship 要求当前分支就是它
+# base = "origin/main"                # <remote>/<branch>
+# remote_branch_pattern = "{user}_dev_{mmdd}"   # 占位符：{user} 登录名，{mmdd}、{yyyymmdd} 本地日期；固定前缀可写 "xx_dev_{mmdd}"
+# forbid_paths_regex = '(^|/)docs?/'  # 命中的路径禁止发布
+# ide = "pycharm"                # pycharm | idea；rebase 冲突时打开，省略则只通知
+# ide_cmd = ["/opt/idea/bin/idea.sh"]  # 自定义启动命令，优先于 ide；root 路径追加为最后一个参数
+# prune_older_than_days = 14         # 分支清理：只删超过这么多天的（1–3650）
+# prune_keep = 5                     # 分支清理：保留最近的这么多个（0–1000）
